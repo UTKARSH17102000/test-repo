@@ -1,8 +1,12 @@
 import React, { useState } from "react";
 import "./App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Comments from "./components/comments/Comments";
 import Body from "./components/Body";
 import Accordion from "./components/Accordion";
+import Pagination from "./components/Pagination";
+import PracticeComponent from "./components/compPractice/componentsPrac";
+import ImageSlider from "./components/image-slider/image-slider";
 
 function App() {
   const [lang, setLang] = useState("en");
@@ -21,6 +25,7 @@ function App() {
           <a href="/search-ui">Search UI </a>
           <a href="/team">Team </a>
           <a href="/login">Login </a>
+          <a href="/pracComments">PracComments</a>
         </nav>
         <select value={lang} onChange={(e) => setLang(e.target.value)}>
           <option value="en">English</option>
@@ -34,6 +39,11 @@ function App() {
         <Routes>
           <Route path="/" element={<Body />}></Route>
           <Route path="/accordion" element={<Accordion />}></Route>
+          <Route path="/pagination" element={<Pagination />}></Route>
+          <Route path="/comments" element={<Comments />}></Route>
+          <Route path="/Praccomments" element={<PracticeComponent />}></Route>
+          <Route path="/image-slider" element={<ImageSlider />}></Route>
+
           {/* <Route element={<ProtectedRoute />}>
             <Route path="/team" element={<Team />}></Route>
           </Route>
