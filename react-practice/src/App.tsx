@@ -7,6 +7,8 @@ import Accordion from "./components/Accordion";
 import Pagination from "./components/Pagination";
 import PracticeComponent from "./components/compPractice/componentsPrac";
 import ImageSlider from "./components/image-slider/image-slider";
+import LiveChat from "./components/liveChat/liveChat";
+import SearchUi from "./components/liveChat/infiniteSearch/searchUi";
 
 function App() {
   const [lang, setLang] = useState("en");
@@ -43,7 +45,8 @@ function App() {
           <Route path="/comments" element={<Comments />}></Route>
           <Route path="/Praccomments" element={<PracticeComponent />}></Route>
           <Route path="/image-slider" element={<ImageSlider />}></Route>
-
+          <Route path="/live-chat" element={<LiveChat />}></Route>
+          <Route path="/search-ui" element={<SearchUi />}></Route>
           {/* <Route element={<ProtectedRoute />}>
             <Route path="/team" element={<Team />}></Route>
           </Route>

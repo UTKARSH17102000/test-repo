@@ -21,12 +21,10 @@ const Pagination = () => {
     const json = await data.json();
     console.log(json);
     setProducts(json.products);
-    setNoOfPages(json.total % LIMIT);
+    setNoOfPages(Math.ceil(json.total / LIMIT));
   };
 
   console.log(noOfPages);
-
-  const pages = new Array(noOfPages).fill(0, noOfPages);
 
   return (
     <div>
@@ -45,19 +43,21 @@ const Pagination = () => {
             Prev
           </span>
         )}
-        {[...pages].map((pN) => (
-          <span
-            className={
-              "text-xl p-4 " + (pN === currentPage && "font-bold underline")
-            }
-            key={pN}
-            onClick={() => {
-              setCurrentPage(pN);
-            }}
-          >
-            {pN + 1}
-          </span>
-        ))}
+        {Array.from({ length: 19 }, (_, index) => index + 1).map(
+          (pN, index) => (
+            <span
+              className={
+                "text-xl p-4 " + (pN === currentPage && "font-bold underline")
+              }
+              key={pN}
+              onClick={() => {
+                setCurrentPage(pN);
+              }}
+            >
+              {pN}
+            </span>
+          )
+        )}
         {currentPage < noOfPages - 1 && (
           <span
             onClick={() => {
